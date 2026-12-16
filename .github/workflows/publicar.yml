@@ -48,3 +48,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
       - id: site
         uses: actions/deploy-pages@v5
+
+      # Publica também em comunicabbasset.web.app. Não há chave guardada: o Google
+      # confia neste repositório (branch main) e entrega um acesso temporário a cada execução.
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/500747788471/locations/global/workloadIdentityPools/github/providers/github
+          service_account: publicador-site@clipping-bbasset.iam.gserviceaccount.com
+      - name: Publicar no Firebase Hosting
+        run: npx --yes firebase-tools@latest deploy --only hosting --project clipping-bbasset --non-interactive

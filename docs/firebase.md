@@ -7,7 +7,7 @@ Leva uns 10 minutos. Use o plano **Spark**, sem cadastrar cartão: ao atingir o 
 
 ## 2. Ligar o login
 1. Em **Authentication**, clique em começar e ative **E-mail/senha** e **Google**.
-2. Em **Configurações > Domínios autorizados**, adicione `bbassetm-hub.github.io`.
+2. Em **Configurações > Domínios autorizados**, adicione `comunicabbasset.web.app` e `bbassetm-hub.github.io`.
 
 ## 3. Criar o banco
 1. Em **Firestore Database**, crie um banco na edição **Standard**, no **modo de produção**. A região `southamerica-east1` é São Paulo e não pode ser trocada depois.

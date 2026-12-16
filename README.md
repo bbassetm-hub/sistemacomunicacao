@@ -1,6 +1,6 @@
 # Sistema de Comunicação BB Asset
 
-Site: <https://bbassetm-hub.github.io/sistemacomunicacao/>
+Site: <https://comunicabbasset.web.app> (cópia em <https://bbassetm-hub.github.io/sistemacomunicacao/>)
 
 | Módulo | O que faz | Quem acessa |
 | --- | --- | --- |
