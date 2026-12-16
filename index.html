@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comunicação BB Asset</title>
+<meta name="claude:search" content="Sistema modular da área de comunicação. O primeiro módulo é um calendário de agendamento de podcasts: mostra episódios, convidados, data, assunto e status por mês, com lista de episódios e filtro por programa. Visual em azul-escuro e amarelo. Também chamado de agenda ou pauta de podcasts.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="nucleo/base.css">
+<link rel="stylesheet" href="modulos/podcasts/podcasts.css">
+</head>
+<body>
+<header class="topo">
+  <div class="faixa">
+    <strong>Comunicação BB Asset</strong>
+    <nav id="menu" aria-label="Módulos"></nav>
+  </div>
+</header>
+<p id="aviso" class="aviso" role="status" hidden></p>
+<main id="conteudo" class="faixa"></main>
+
+<!-- Núcleo -->
+<script src="nucleo/util.js"></script>
+<script src="nucleo/dados.js"></script>
+<script src="nucleo/app.js"></script>
+<!-- Módulos: para criar um novo, adicione a pasta em modulos/ e uma linha aqui -->
+<script src="modulos/podcasts/config.js"></script>
+<script src="modulos/podcasts/podcasts.js"></script>
+<script>App.iniciar();</script>
+</body>
+</html>
