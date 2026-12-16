@@ -28,3 +28,11 @@ dialog::backdrop{background:#060b1cb0}
 dialog h2{margin:0 0 16px;font-size:24px;line-height:1.2}
 .erro{color:var(--erro);margin:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.conta{display:flex;align-items:center;gap:12px;margin-left:auto;font-size:14px;overflow-wrap:anywhere}
+.conta:empty{display:none}.conta button{background:none;color:#fff;border-color:#ffffff80}
+.entrada{max-width:460px;margin:48px auto;display:grid;gap:16px}
+.entrada h1,.titulo{margin:0;font-size:36px;line-height:1.1}.entrada p{margin:0}
+.entrada form{display:grid;gap:14px}.linha{display:flex;flex-wrap:wrap;gap:8px}
+.mudo{color:var(--mudo)}
+.eq-item{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 0;border-top:1px solid var(--linha);overflow-wrap:anywhere}
+.eq-item div{flex:1 1 220px}.eq-item select{width:auto}

@@ -1,2 +1,6 @@
 __pycache__/
 .DS_Store
+*-debug.log
+.firebase/
+node_modules/
+_site/

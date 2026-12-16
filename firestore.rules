@@ -1,0 +1,33 @@
+rules_version = '2';
+// Cole este arquivo em Firebase > Firestore Database > Regras e clique em Publicar.
+// Só entra quem confirmou o e-mail E está na coleção "equipe".
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function confirmado() { return request.auth != null && request.auth.token.email_verified == true; }
+    function email() { return request.auth.token.email.lower(); }
+    function ficha() { return /databases/$(database)/documents/equipe/$(email()); }
+    function papel() { return confirmado() && exists(ficha()) ? get(ficha()).data.papel : ''; }
+    function assinado() { return request.resource.data.alteradoPor == email() && request.resource.data.alteradoEm is number; }
+
+    match /equipe/{pessoa} {
+      allow get: if confirmado() && (pessoa == email() || papel() != '');
+      allow list: if papel() != '';
+      // Administrador não altera nem remove a si mesmo, para ninguém ficar trancado para fora.
+      allow create, update: if papel() == 'admin' && pessoa != email() && pessoa == pessoa.lower() && assinado()
+        && request.resource.data.keys().hasOnly(['nome', 'papel', 'alteradoPor', 'alteradoEm'])
+        && request.resource.data.nome is string && request.resource.data.nome.size() <= 100
+        && request.resource.data.papel in ['admin', 'editor', 'leitor'];
+      allow delete: if papel() == 'admin' && pessoa != email();
+    }
+
+    match /podcast-episodios/{id} {
+      allow read: if papel() != '';
+      allow create, update: if papel() in ['admin', 'editor'] && assinado()
+        && request.resource.data.keys().hasOnly(['podcast', 'status', 'assunto', 'convidados', 'data', 'hora', 'local', 'publicacao', 'obs', 'alteradoPor', 'alteradoEm'])
+        && request.resource.data.assunto is string && request.resource.data.assunto.size() > 0 && request.resource.data.assunto.size() <= 200
+        && request.resource.data.convidados is list && request.resource.data.convidados.size() <= 30;
+      allow delete: if papel() in ['admin', 'editor'];
+    }
+    // Módulo novo com dados próprios precisa de um bloco aqui. O que não está listado é negado.
+  }
+}

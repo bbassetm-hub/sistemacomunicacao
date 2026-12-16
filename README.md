@@ -1,47 +1,44 @@
 # Sistema de Comunicação BB Asset
 
-Sistema modular da área de comunicação. O primeiro módulo é a **agenda de podcasts** (Mercado Delas e Investir a Fundo): convidados, data de gravação, assunto e status de cada episódio.
+Site: <https://bbassetm-hub.github.io/sistemacomunicacao/>
 
-## Estrutura
+| Módulo | O que faz | Quem acessa |
+| --- | --- | --- |
+| **Podcasts** | Agenda do Mercado Delas e do Investir a Fundo: convidados, datas, assunto e status | Equipe, com login |
+| **Clipping** | Notícias sobre a BB Asset, buscadas por um robô a cada 3 horas | Público |
+| **Equipe** | Inclui pessoas e define quem edita ou só visualiza | Administradores |
 
-| Pasta | O que tem |
+## Como funciona
+
+- **Hospedagem:** GitHub Pages. Todo envio para `main` atualiza o site.
+- **Agenda e acessos:** Firebase (login e Firestore). Configuração em [`docs/firebase.md`](docs/firebase.md).
+- **Clipping:** `robo/clipping.py` roda no GitHub Actions e grava título, link, veículo e data em `dados/clipping.json`.
+
+**Este repositório é público.** Não coloque aqui nomes de convidados, senhas, chaves ou documentos internos. A agenda fica só no Firebase.
+
+## Mudanças comuns
+
+| Para | Edite |
 | --- | --- |
-| `index.html` | Página que carrega o núcleo e os módulos |
-| `nucleo/` | Visual, navegação e camada de dados, comuns a todos os módulos |
-| `modulos/podcasts/` | Agenda de podcasts. Programas e status ficam em `config.js` |
-| `testes/` | Teste automático da agenda |
+| Incluir palavra-chave ou veículo no clipping | `modulos/clipping/config.json` |
+| Incluir podcast ou status | `modulos/podcasts/config.js` |
+| Mudar a frequência do robô | `cron` em `.github/workflows/publicar.yml` (horário UTC) |
 
-## Onde ficam os dados
+Ao incluir um veículo, use o feed RSS dele e confira se os termos permitem esse uso. O feed do Google Notícias não permite.
 
-**Nenhum dado de convidado fica neste repositório.** Aqui há só código.
-
-- **Página publicada no Claude:** dados compartilhados e ao vivo. O dono e os editores alteram; os demais só visualizam.
-- **`index.html` aberto no computador:** modo de teste, com dados apenas naquele navegador.
-
-Para usar outro banco de dados no futuro, basta mudar `nucleo/dados.js`.
+O feed do Valor guarda só umas 4 horas de notícias. Com menos buscas por dia, parte delas se perde.
 
 ## Criar um módulo
 
-1. Crie `modulos/nome/nome.js` e registre o módulo:
-
-   ```js
-   App.registrar({
-     id: 'nome',
-     nome: 'Nome no menu',
-     montar(elemento) { /* desenha a tela */ },
-     desmontar() { /* opcional: limpa ao sair */ },
-   });
-   ```
-
-2. Guarde e leia dados com `Dados.colecao('nome-da-lista')` (`ouvir`, `salvar`, `excluir`).
+1. Crie `modulos/nome/nome.js` e registre: `App.registrar({ id, nome, acesso, montar(elemento), desmontar() })`. `acesso` pode ser `'equipe'`, `'admin'` ou ausente (público).
+2. Guarde e leia dados com `Dados.colecao('nome-da-lista')` e libere a lista em `firestore.rules`.
 3. Passe todo texto digitado por `Util.esc()` antes de colocá-lo na tela.
 4. Inclua o script em `index.html`.
-
-Mudanças no repositório não atualizam sozinhas a página publicada: é preciso publicar de novo.
 
 ## Testar
 
 ```
 pip install playwright
 python3 testes/testar.py
+npx firebase-tools emulators:exec --project demo-teste "python3 testes/testar_firebase.py"
 ```

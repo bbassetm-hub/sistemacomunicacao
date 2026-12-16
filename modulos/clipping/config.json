@@ -1,0 +1,39 @@
+{
+  "termos": [
+    "BB Asset",
+    "BB DTVM",
+    "BB Gestão de Recursos",
+    "BB Gestora de Recursos",
+    "fundo do BB",
+    "fundos do BB",
+    "fundo de investimento do BB",
+    "fundos de investimento do BB",
+    "fundos de investimentos do BB",
+    "fundo do Banco do Brasil",
+    "fundos do Banco do Brasil",
+    "fundo de investimento do Banco do Brasil",
+    "fundos de investimento do Banco do Brasil",
+    "fundos de investimentos do Banco do Brasil"
+  ],
+  "fontes": [
+    { "nome": "Valor Econômico", "url": "https://pox.globo.com/rss/valor" },
+    { "nome": "Valor Investe", "url": "https://pox.globo.com/rss/valorinveste" },
+    { "nome": "O Globo", "url": "https://pox.globo.com/rss/oglobo" },
+    { "nome": "g1 Economia", "url": "https://g1.globo.com/rss/g1/economia/" },
+    { "nome": "Folha Mercado", "url": "https://feeds.folha.uol.com.br/mercado/rss091.xml" },
+    { "nome": "Estadão Economia", "url": "https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/economia/" },
+    { "nome": "Exame", "url": "https://exame.com/feed/" },
+    { "nome": "Agência Brasil", "url": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml" },
+    { "nome": "Brazil Journal", "url": "https://braziljournal.com/feed/" },
+    { "nome": "Poder360", "url": "https://www.poder360.com.br/feed/" },
+    { "nome": "InfoMoney", "url": "https://www.infomoney.com.br/feed/", "paginas": true },
+    { "nome": "Money Times", "url": "https://www.moneytimes.com.br/feed/", "paginas": true },
+    { "nome": "Seu Dinheiro", "url": "https://www.seudinheiro.com/feed/", "paginas": true },
+    { "nome": "InvestNews", "url": "https://investnews.com.br/feed/", "paginas": true },
+    { "nome": "Capital Reset", "url": "https://capitalreset.uol.com.br/feed/", "paginas": true },
+    { "nome": "Investidor Institucional", "url": "https://investidorinstitucional.com.br/feed/", "paginas": true },
+    { "nome": "Times Brasil", "url": "https://timesbrasil.com.br/feed/", "paginas": true },
+    { "nome": "BM&C News", "url": "https://bmcnews.com.br/feed/", "paginas": true },
+    { "nome": "B3 Bora Investir", "url": "https://borainvestir.b3.com.br/feed/", "paginas": true }
+  ]
+}

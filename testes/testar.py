@@ -1,4 +1,4 @@
-"""Teste de ponta a ponta no modo local. Requer: pip install playwright e o Google Chrome.
+"""Teste da agenda no modo local, sem Firebase. Requer: pip install playwright e o Google Chrome.
 Uso: python3 testes/testar.py [pasta para salvar as imagens]"""
 import sys
 from datetime import date
@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     p = ctx.new_page()
     erros = []
     p.on('pageerror', lambda e: erros.append(str(e)))
-    p.goto((RAIZ / 'index.html').as_uri(), wait_until='domcontentloaded')
+    p.goto((RAIZ / 'index.html').as_uri() + '#podcasts', wait_until='domcontentloaded')
 
     novo(p, 'Exemplo: renda fixa', 'Convidada Teste', dia(10), '14:00', cargo='Cargo, Empresa')
     novo(p, 'Exemplo: <img src=x onerror=alert(1)>', 'Fulano & Cia', dia(22), '10:00', 'investir-a-fundo')
@@ -67,7 +67,7 @@ with sync_playwright() as pw:
     assert p.locator('.pod-ficha').count() == 2, 'os dados não sobreviveram ao recarregar'
 
     # Quem só visualiza: nenhum controle de edição
-    p.evaluate("Dados.podeEditar=false; App.aberto=null; App.abrir()")
+    p.evaluate("Object.defineProperty(Dados,'podeEditar',{value:false}); App.chave=null; App.abrir()")
     assert p.locator('#pod-novo, [data-dia]').count() == 0
     p.click('.pod-ficha >> nth=0')
     assert p.locator('dialog form').count() == 0 and 'Convidada Teste, Cargo, Empresa' in p.inner_text('dialog')

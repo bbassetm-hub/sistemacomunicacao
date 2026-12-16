@@ -35,7 +35,7 @@
     colecao = Dados.colecao('podcast-episodios');
     parar = colecao.ouvir((lista, confirmado) => {
       estado.episodios = lista;
-      if (confirmado) { estado.pronto = true; if (Dados.modo === 'nuvem') App.avisar(''); }
+      if (confirmado) { estado.pronto = true; if (Dados.modo === 'firebase') App.avisar(''); }
       desenhar();
     }, App.avisar);
     desenhar();
@@ -128,6 +128,7 @@
         <label>Local<input name="local" maxlength="200" value="${esc(e.local)}"></label>
         <label>Data de publicação<input type="date" name="publicacao" value="${esc(e.publicacao)}"></label>
         <label class="larga">Observações<textarea name="obs" maxlength="3000">${esc(e.obs)}</textarea></label>
+        ${e.alteradoPor ? `<p class="pod-vazio larga">Última alteração: ${esc(e.alteradoPor)}, ${esc(new Date(e.alteradoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }))}</p>` : ''}
         <p class="erro larga" role="alert"></p>
         <div class="pod-rodape larga">${novo ? '' : '<button type="button" class="perigo" data-excluir>Excluir</button>'}
           <button type="button" data-fechar>Cancelar</button><button class="principal">Salvar</button></div>
@@ -196,6 +197,6 @@
     setTimeout(() => { b.textContent = 'Copiar agenda'; }, 2500);
   }
 
-  App.registrar({ id: 'podcasts', nome: 'Podcasts', montar,
-    desmontar: () => { parar?.(); raiz.removeEventListener('click', aoClicar); } });
+  App.registrar({ id: 'podcasts', nome: 'Podcasts', acesso: 'equipe', montar,
+    desmontar: () => { parar?.(); estado.episodios = []; estado.pronto = false; raiz.removeEventListener('click', aoClicar); } });
 }
