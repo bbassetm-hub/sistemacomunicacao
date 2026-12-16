@@ -27,6 +27,7 @@ with sync_playwright() as pw:
     p = ctx.new_page()
     erros = []
     p.on('pageerror', lambda e: erros.append(str(e)))
+    p.route('**/firebase-config.js', lambda r: r.fulfill(body='const FIREBASE = null;', content_type='text/javascript'))
     p.goto((RAIZ / 'index.html').as_uri() + '#podcasts', wait_until='domcontentloaded')
 
     novo(p, 'Exemplo: renda fixa', 'Convidada Teste', dia(10), '14:00', cargo='Cargo, Empresa')
