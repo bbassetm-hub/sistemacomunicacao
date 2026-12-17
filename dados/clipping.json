@@ -1,9 +1,34 @@
 {
- "verificado": "2026-12-17T07:06:22Z",
- "falhas": [
-  "GDELT"
- ],
+ "verificado": "2026-12-17T09:55:19Z",
+ "falhas": [],
  "noticias": [
+  {
+   "titulo": "Aversão ao risco mantém fôlego dos fundos DI em 2027",
+   "link": "https://valor.globo.com/guia-de-fundos/fundos-de-investimento/noticia/2026/12/17/aversao-ao-risco-mantem-folego-dos-fundos-di-em-2027.ghtml",
+   "veiculo": "Valor Econômico",
+   "data": "2026-12-17T08:00:01Z",
+   "termos": [
+    "BB Asset"
+   ]
+  },
+  {
+   "titulo": "Juros globais mudam jogo das commodities",
+   "link": "https://valor.globo.com/guia-de-fundos/fundos-de-investimento/noticia/2026/12/17/juros-globais-mudam-jogo-das-commodities.ghtml",
+   "veiculo": "Valor Econômico",
+   "data": "2026-12-17T08:00:00Z",
+   "termos": [
+    "BB Asset"
+   ]
+  },
+  {
+   "titulo": "Aplicação ‘verde’ tem salto em 4 anos",
+   "link": "https://valor.globo.com/guia-de-fundos/fundos-de-investimento/noticia/2026/12/17/aplicacao-verde-tem-salto-em-4-anos.ghtml",
+   "veiculo": "Valor Econômico",
+   "data": "2026-12-17T08:00:00Z",
+   "termos": [
+    "BB Asset"
+   ]
+  },
   {
    "titulo": "Fundo de minerais críticos soma R$ 400 mi na captação inicial",
    "link": "https://investidorinstitucional.com.br/mercados/gestao-de-recursos/fundo-de-minerais-criticos-soma-r-400-mi-na-captacao-inicial/",
