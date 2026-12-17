@@ -1,6 +1,9 @@
 {
- "verificado": "2026-12-17T01:05:31Z",
- "falhas": [],
+ "verificado": "2026-12-17T03:49:44Z",
+ "falhas": [
+  "BM&C News",
+  "GDELT"
+ ],
  "noticias": [
   {
    "titulo": "Fundo de minerais críticos soma R$ 400 mi na captação inicial",
