@@ -1,6 +1,9 @@
 {
- "verificado": "2026-12-19T03:48:37Z",
- "falhas": [],
+ "verificado": "2026-12-19T06:56:43Z",
+ "falhas": [
+  "BM&C News",
+  "GDELT"
+ ],
  "noticias": [
   {
    "titulo": "Aversão ao risco mantém fôlego dos fundos DI em 2027",
