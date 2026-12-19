@@ -4,7 +4,7 @@ Site: <https://comunicabbasset.web.app> (cópia em <https://bbassetm-hub.github.
 
 | Módulo | O que faz | Quem acessa |
 | --- | --- | --- |
-| **Podcasts** | Agenda do Mercado Delas e do Investir a Fundo: convidados, datas, assunto e status | Equipe, com login |
+| **Programação** | Calendário de conteúdo (podcasts Investir a Fundo e Mercado Delas, vídeos, Instagram e LinkedIn) por plataforma, tipo de conteúdo, datas, responsável e status, em visão mensal ou semanal | Equipe, com login |
 | **Clipping** | Notícias sobre a BB Asset, buscadas por um robô a cada 3 horas | Público |
 | **Sistema** | Versão atual e melhorias de cada versão | Público |
 | **Equipe** | Inclui pessoas e define quem edita ou só visualiza | Administradores |
@@ -22,7 +22,7 @@ Site: <https://comunicabbasset.web.app> (cópia em <https://bbassetm-hub.github.
 | Para | Edite |
 | --- | --- |
 | Incluir palavra-chave ou veículo no clipping | `modulos/clipping/config.json` |
-| Incluir podcast ou status | `modulos/podcasts/config.js` |
+| Incluir plataforma, tipo de conteúdo ou status | `modulos/programacao/config.js` |
 | Mudar a frequência do robô | `cron` em `.github/workflows/publicar.yml` (horário UTC) |
 
 Ao incluir um veículo, use o feed RSS dele e confira se os termos permitem esse uso. O feed do Google Notícias não permite.

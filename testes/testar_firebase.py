@@ -31,7 +31,7 @@ ficha('admin@teste.com', 'admin'); ficha('falso@teste.com', 'admin')
 
 with sync_playwright() as pw:
     nav = pw.chromium.launch(channel='chrome')
-    def abrir(email=None, hash='#podcasts'):
+    def abrir(email=None, hash='#programacao'):
         p = nav.new_context(viewport={'width': 1280, 'height': 860}, locale='pt-BR').new_page()
         p.set_default_timeout(15000)
         p.add_init_script("window.FIREBASE_TESTE={apiKey:'x',projectId:'demo-teste',authDomain:'x',emulador:true}")
@@ -50,8 +50,8 @@ with sync_playwright() as pw:
     # Visitante: clipping sem login, agenda bloqueada
     v = abrir(hash='#clipping'); v.wait_for_selector('.cl-dia li')
     if saida: v.screenshot(path=saida / 'clipping.png')
-    v.click('#menu a[href="#podcasts"]'); v.wait_for_selector('.entrada form')
-    assert v.locator('#menu a').count() == 2
+    v.click('#menu a[href="#programacao"]'); v.wait_for_selector('.entrada form')
+    assert v.locator('#menu a').count() == 3
     if saida: v.screenshot(path=saida / 'entrar.png')
 
     # Conta própria fora da equipe: não lê nem se promove
@@ -65,30 +65,30 @@ with sync_playwright() as pw:
     n.wait_for_selector('text=Confirme seu e-mail')
 
     # Administrador inclui pessoas
-    a = abrir('admin@teste.com'); a.wait_for_selector('#pod-novo')
+    a = abrir('admin@teste.com'); a.wait_for_selector('#pg-novo')
     a.click('#menu a[href="#equipe"]')
     for nome, papel in (('Editor', 'editor'), ('Leitor', 'leitor'), ('Estranho', 'editor')):
         a.fill('[name=nome]', nome); a.fill('[name=email]', f'{nome}@Teste.com'); a.select_option('[name=papel]', papel); a.click('form .principal')
         a.wait_for_selector(f'[data-email="{nome.lower()}@teste.com"]')
     if saida: a.screenshot(path=saida / 'equipe.png')
     assert direto(a, "(f,b,s,eu)=>f.deleteDoc(f.doc(b,'equipe',eu))") == NEG
-    e.wait_for_selector('#pod-novo')  # liberado ao vivo
+    e.wait_for_selector('#pg-novo')  # liberado ao vivo
     a.click('[data-email="estranho@teste.com"] button'); a.click('[data-email="estranho@teste.com"] button')
     e.wait_for_selector('text=Acesso pendente')  # e bloqueado ao vivo
 
     # Editor cria, leitor vê ao vivo e não altera
-    ed = abrir('editor@teste.com'); ed.wait_for_selector('#pod-novo')
-    l = abrir('leitor@teste.com'); l.wait_for_selector('.pod-grade')
-    ed.click('#pod-novo'); ed.fill('[name=assunto]', 'Episódio compartilhado'); ed.fill('[name=nome]', 'Convidada'); ed.click('form .principal')
-    l.wait_for_selector('.pod-item:has-text("Episódio compartilhado")')
-    assert l.locator('#pod-novo').count() == 0
+    ed = abrir('editor@teste.com'); ed.wait_for_selector('#pg-novo')
+    l = abrir('leitor@teste.com'); l.wait_for_selector('.pg-grade')
+    ed.click('#pg-novo'); ed.fill('[name=assunto]', 'Episódio compartilhado'); ed.fill('[name=nome]', 'Convidada'); ed.click('form .principal')
+    l.wait_for_selector('.pg-item:has-text("Episódio compartilhado")')
+    assert l.locator('#pg-novo').count() == 0
     assert [direto(l, c) for c in (ep, promover)] == [NEG] * 2
     assert direto(ed, promover) == NEG and direto(ed, ep) == 'ok'
     assert direto(ed, "(f,b,s)=>f.setDoc(f.doc(b,'podcast-episodios','x2'),{assunto:'a',convidados:[],alteradoPor:'outra@pessoa.com',alteradoEm:1})") == NEG
-    ed.click('.pod-item:has-text("Episódio compartilhado")')
+    ed.click('.pg-item:has-text("Episódio compartilhado")')
     assert 'Última alteração: editor@teste.com' in ed.inner_text('dialog')
     ed.click('[data-excluir]'); ed.click('[data-excluir]')
-    l.wait_for_selector('.pod-item:has-text("Episódio compartilhado")', state='detached')
+    l.wait_for_selector('.pg-item:has-text("Episódio compartilhado")', state='detached')
 
     ed.click('#conta button'); ed.wait_for_selector('.entrada form')
     v.set_viewport_size({'width': 360, 'height': 800}); v.goto(URL + '#clipping'); v.wait_for_selector('.cl-dia li')
