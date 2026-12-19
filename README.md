@@ -6,6 +6,7 @@ Site: <https://comunicabbasset.web.app> (cópia em <https://bbassetm-hub.github.
 | --- | --- | --- |
 | **Podcasts** | Agenda do Mercado Delas e do Investir a Fundo: convidados, datas, assunto e status | Equipe, com login |
 | **Clipping** | Notícias sobre a BB Asset, buscadas por um robô a cada 3 horas | Público |
+| **Sistema** | Versão atual e melhorias de cada versão | Público |
 | **Equipe** | Inclui pessoas e define quem edita ou só visualiza | Administradores |
 
 ## Como funciona
@@ -28,12 +29,17 @@ Ao incluir um veículo, use o feed RSS dele e confira se os termos permitem esse
 
 O feed do Valor guarda só umas 4 horas de notícias. Com menos buscas por dia, parte delas se perde.
 
+## Versões
+
+Cada mudança publicada ganha um número `MAJOR.MINOR.PATCH` (por exemplo, 1.2.0) registrado em `modulos/sistema/versoes.js`. As regras estão em [`CLAUDE.md`](CLAUDE.md). Ao publicar, o GitHub marca a versão como tag `vX.Y.Z`.
+
 ## Criar um módulo
 
 1. Crie `modulos/nome/nome.js` e registre: `App.registrar({ id, nome, acesso, montar(elemento), desmontar() })`. `acesso` pode ser `'equipe'`, `'admin'` ou ausente (público).
 2. Guarde e leia dados com `Dados.colecao('nome-da-lista')` e libere a lista em `firestore.rules`.
 3. Passe todo texto digitado por `Util.esc()` antes de colocá-lo na tela.
 4. Inclua o script em `index.html`.
+5. Registre a novidade como nova versão em `modulos/sistema/versoes.js`.
 
 ## Testar
 

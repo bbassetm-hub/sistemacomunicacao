@@ -74,6 +74,19 @@ with sync_playwright() as pw:
     assert p.locator('dialog form').count() == 0 and 'Convidada Teste, Cargo, Empresa' in p.inner_text('dialog')
     p.click('[data-fechar]')
 
+    # Sistema: versões em ordem, sem repetir, e lista na tela
+    vs = p.evaluate('VERSOES')
+    import re
+    nums = [tuple(map(int, v['versao'].split('.'))) for v in vs]
+    assert all(re.fullmatch(r'\d+\.\d+\.\d+', v['versao']) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', v['data']) for v in vs)
+    assert nums == sorted(set(nums), reverse=True), 'versões fora de ordem ou repetidas'
+    assert all(v['tipo'] in ('grande', 'melhoria', 'correcao') and v['itens'] for v in vs)
+    assert vs[0]['versao'] in p.inner_text('#rodape')
+    p.click('#menu >> text=Sistema'); p.wait_for_selector('.si-versao')
+    assert p.locator('.si-versao').count() == len(vs)
+    assert 'Versão atual: ' + vs[0]['versao'] in p.inner_text('main')
+    if saida: p.screenshot(path=saida / 'sistema.png', full_page=True)
+
     p.set_viewport_size({'width': 360, 'height': 800})
     assert p.evaluate('document.documentElement.scrollWidth') <= 360
     if saida:

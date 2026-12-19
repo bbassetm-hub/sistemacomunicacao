@@ -36,3 +36,11 @@ dialog h2{margin:0 0 16px;font-size:24px;line-height:1.2}
 .mudo{color:var(--mudo)}
 .eq-item{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 0;border-top:1px solid var(--linha);overflow-wrap:anywhere}
 .eq-item div{flex:1 1 220px}.eq-item select{width:auto}
+.rodape{padding-block:24px;font-size:14px;color:var(--mudo);border-top:1px solid var(--linha);margin-top:32px}.rodape a{color:inherit}
+.si{max-width:760px;padding-block:24px 16px}.si h2{font-size:24px;margin:32px 0 8px}
+.si-atual{font-size:18px;margin:8px 0 16px}
+.si-regra{background:var(--painel);border-radius:8px;padding:12px 16px}.si-regra summary{cursor:pointer;font-weight:600;min-height:28px}.si-regra ul{margin:0;padding-left:20px}
+.si-versao{border-top:1px solid var(--linha);padding:16px 0}.si-versao h3{margin:0;font-size:20px}.si-versao h3 span{margin-right:8px}
+.si-versao p{margin:4px 0 8px;font-size:14px}.si-versao ul{margin:0;padding-left:20px}
+.si-tipo{display:inline-block;padding:1px 8px;border-radius:99px;margin-right:6px;font-weight:600;border:1px solid var(--linha);color:var(--ink)}
+.si-grande{background:var(--amarelo);border-color:var(--amarelo);color:#111b3a}

@@ -38,6 +38,13 @@ jobs:
           git pull --rebase origin main
           git push
 
+      - name: Marcar a versão no GitHub
+        if: github.event_name == 'push'
+        run: |
+          V=v$(grep -m1 -oE "versao: '[0-9]+\.[0-9]+\.[0-9]+'" modulos/sistema/versoes.js | grep -oE '[0-9.]+[0-9]')
+          if git ls-remote --exit-code --tags origin "refs/tags/$V" >/dev/null; then echo "$V já marcada"; else
+            git tag "$V" && git push origin "$V"; fi
+
       - name: Separar os arquivos do site
         run: |
           mkdir _site
