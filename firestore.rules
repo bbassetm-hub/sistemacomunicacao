@@ -20,10 +20,12 @@ service cloud.firestore {
       allow delete: if papel() == 'admin' && pessoa != email();
     }
 
+    // Programação (o nome da coleção vem da antiga agenda de podcasts; "podcast" é o campo antigo de "plataforma").
     match /podcast-episodios/{id} {
       allow read: if papel() != '';
       allow create, update: if papel() in ['admin', 'editor'] && assinado()
-        && request.resource.data.keys().hasOnly(['podcast', 'status', 'assunto', 'convidados', 'data', 'hora', 'local', 'publicacao', 'obs', 'alteradoPor', 'alteradoEm'])
+        && request.resource.data.keys().hasOnly(['plataforma', 'formato', 'podcast', 'status', 'assunto', 'responsavel', 'campanha', 'link', 'convidados',
+          'data', 'hora', 'local', 'publicacao', 'horaPub', 'obs', 'alteradoPor', 'alteradoEm'])
         && request.resource.data.assunto is string && request.resource.data.assunto.size() > 0 && request.resource.data.assunto.size() <= 200
         && request.resource.data.convidados is list && request.resource.data.convidados.size() <= 30;
       allow delete: if papel() in ['admin', 'editor'];
